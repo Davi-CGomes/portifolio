@@ -187,7 +187,16 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
 .system *,.system.inspecting .map,.system.returning .map{transition:none;animation:none}
 }
-.galaxy{opacity:var(--galaxy,0)}
+.galaxy{
+  /* Extend the scene across both gutters of the 89%-wide main. */
+  inset-inline:calc(-5.5% / .89);
+  opacity:var(--galaxy,0)
+}
+.galaxy h2{left:5.5%}
+.galaxy .project{right:5.5%;width:44%}
+@media(max-width:760px){
+  .galaxy .project{inset-inline:5.5%;width:auto}
+}
 .galaxy .map{--zoom:var(--depth);width:min(100%,135svh);height:80%}
 .galaxy .orbit{--diameter:100%;--size:52px;border:0}
 .galaxy .world{left:var(--x);top:var(--y)}
